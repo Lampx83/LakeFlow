@@ -17,14 +17,14 @@ export function getStoredLocale(): Locale {
     const v = localStorage.getItem(STORAGE_KEY);
     if (!v) return "en";
     if (BUILTIN_LOCALES.includes(v as BuiltinLocale)) return v as BuiltinLocale;
-  } catch (_) {}
+  } catch {}
   return "en";
 }
 
 export function setStoredLocale(locale: Locale) {
   try {
     localStorage.setItem(STORAGE_KEY, String(locale));
-  } catch (_) {}
+  } catch {}
 }
 
 export const translations: Record<BuiltinLocale, Record<string, string>> = {

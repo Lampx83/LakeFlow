@@ -25,18 +25,14 @@ const LanguageContext = createContext<LanguageContextValue | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [locale, setLocaleState] = useState<Locale>("en");
-  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
+    // Đọc ngôn ngữ đã lưu sau khi hydrate, để HTML server ("en") và client khớp nhau.
     const stored = getStoredLocale();
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setLocaleState(stored);
-    if (typeof document !== "undefined") document.documentElement.lang = stored;
-  }, [mounted]);
+    document.documentElement.lang = stored;
+  }, []);
 
   const setLocale = useCallback((value: Locale) => {
     setLocaleState(value);
@@ -53,12 +49,12 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   );
 }
 
-export function useLanguage() {
+export function useLanguage(): LanguageContextValue {
   const ctx = useContext(LanguageContext);
   if (!ctx) {
     return {
       locale: "en" as Locale,
-      setLocale: (_: Locale) => {},
+      setLocale: () => {},
       t: (key: string) => tFn("en", key),
     };
   }
