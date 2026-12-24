@@ -30,6 +30,7 @@ export default function RootLayout({
           <main>{children}</main>
           <Footer />
         </LanguageProvider>
+        <script src="/le-hoi.js" data-events="noel,tet" defer />
       </body>
     </html>
   );
