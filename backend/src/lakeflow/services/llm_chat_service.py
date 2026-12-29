@@ -16,6 +16,7 @@ def chat_completion(
     *,
     temperature: float = 0.7,
     max_tokens: int = 1000,
+    timeout: float = 60,
 ) -> tuple[str, str]:
     """
     Call LLM chat. Returns (answer, model_used).
@@ -48,7 +49,7 @@ def chat_completion(
             **LLM_EXTRA_BODY,
         }
 
-    resp = requests.post(url, json=payload, headers=headers, timeout=60)
+    resp = requests.post(url, json=payload, headers=headers, timeout=timeout)
     resp.raise_for_status()
     data = resp.json()
 
